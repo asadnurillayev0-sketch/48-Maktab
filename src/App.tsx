@@ -1,4 +1,6 @@
-
+import QorUyumi from './components/QorUyumi'
+import YangiYilLenta from './components/YangiYilLenta'
+import Qor from './components/Qor'
 import { useEffect, useState } from 'react'
 import type { ReactNode, FormEvent, ChangeEvent } from 'react'
 
@@ -377,15 +379,20 @@ export default function App() {
   const t = translations[language]
 
   return (
+
+
     <div className={`site ${dark ? 'dark' : ''}`}>
+      <Qor />
+      <QorUyumi />
+      <YangiYilLenta />
       <Navbar
+      
         t={t}
         language={language}
         setLanguage={setLanguage}
         dark={dark}
         setDark={setDark}
       />
-
       <Routes>
         <Route path="/" element={<Home t={t} />} />
         <Route path="/about" element={<AboutPage t={t} />} />
