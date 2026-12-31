@@ -1,4 +1,5 @@
 import QorUyumi from './components/QorUyumi'
+import { ZakovatPage } from './components/ZakovatPage'
 import YangiYilLenta from './components/YangiYilLenta'
 import Qor from './components/Qor'
 import { useEffect, useState } from 'react'
@@ -237,19 +238,23 @@ function useAdminStatus() {
 
     async function checkSession() {
       try {
-        const { data, error } = await supabase.auth.getSession()
+        const { data, error } = await supabase.auth.getUser()
 
         if (error) throw error
 
-        const email = data.session?.user.email?.trim().toLowerCase()
+        const email = data.user?.email
+          ?.trim()
+          .toLowerCase()
 
         setIsAdmin(
-          !!email &&
-          !!adminEmail &&
-          email === adminEmail
+          Boolean(
+            email &&
+            adminEmail &&
+            email === adminEmail
+          )
         )
       } catch (error) {
-        console.error('Session tekshirish xatosi:', error)
+        console.error('Admin tekshirish xatosi:', error)
         setIsAdmin(false)
       } finally {
         setChecking(false)
@@ -259,17 +264,9 @@ function useAdminStatus() {
     void checkSession()
 
     const {
-      data: { subscription }
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      const email = session?.user.email?.trim().toLowerCase()
-
-      setIsAdmin(
-        !!session &&
-        !!adminEmail &&
-        email === adminEmail
-      )
-
-      setChecking(false)
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange(() => {
+      void checkSession()
     })
 
     return () => subscription.unsubscribe()
@@ -285,8 +282,7 @@ function AdminRoute({ children }: { children: ReactNode }) {
     return (
       <main className="page-container">
         <div className="empty-state">
-          <ShieldCheck size={35} />
-          <h3>Tekshirilmoqda...</h3>
+          Administrator huquqi tekshirilmoqda...
         </div>
       </main>
     )
@@ -386,7 +382,7 @@ export default function App() {
       <QorUyumi />
       <YangiYilLenta />
       <Navbar
-      
+
         t={t}
         language={language}
         setLanguage={setLanguage}
@@ -394,6 +390,8 @@ export default function App() {
         setDark={setDark}
       />
       <Routes>
+        <Route path="/zakovat" element={<ZakovatPage isAdmin={false} />} />
+        <Route path="/admin/zakovat" element={<AdminRoute>  <ZakovatPage isAdmin /> </AdminRoute>} />
         <Route path="/" element={<Home t={t} />} />
         <Route path="/about" element={<AboutPage t={t} />} />
         <Route path="/teachers" element={<TeachersPage t={t} />} />
@@ -444,6 +442,7 @@ function Navbar({
   const [menuOpen, setMenuOpen] = useState(false)
 
   const navItems = [
+    { to: '/zakovat', label: 'Zakovat' },
     { to: '/', label: t.home },
     { to: '/about', label: t.about },
     { to: '/teachers', label: t.teachers },
@@ -1920,8 +1919,8 @@ function AdminPage({ t }: { t: Translation }) {
   }
 
   // O‘qituvchi qo‘shish
-  async function addTeacher(e: FormEvent<HTMLFormElement>) {
 
+  async function addTeacher(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     clearFeedback()
 
@@ -1954,14 +1953,15 @@ function AdminPage({ t }: { t: Translation }) {
 
       setActiveModal(null)
       resetForm()
+
       setMessage('O‘qituvchi muvaffaqiyatli qo‘shildi.')
     } catch (err) {
       setError(getErrorMessage(err))
     } finally {
       setSaving(false)
-      closeModal();
     }
   }
+
 
   // O‘quvchi qo‘shish
   async function addStudent(e: FormEvent<HTMLFormElement>) {
@@ -2096,7 +2096,38 @@ function AdminPage({ t }: { t: Translation }) {
           </div>
 
           {/* QO‘SHISH TUGMALARI */}
+          <section className="admin-section">
+            <div className="admin-add-grid">
+              <Link
+                to="/admin/zakovat"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 18,
+                  marginTop: 24,
+                  padding: 24,
+                  borderRadius: 16,
+                  textDecoration: 'none',
+                  color: '#fff',
+                  background: 'linear-gradient(135deg, #2563eb, #1e3a8a)',
+                  boxShadow: '0 10px 30px rgba(37, 99, 235, 0.25)',
+                }}
+              >
+                <Trophy size={36} />
 
+                <span style={{ flex: 1 }}>
+                  <strong style={{ display: 'block', fontSize: 20 }}>
+                    Zakovatni boshqarish
+                  </strong>
+                  <small style={{ opacity: 0.8 }}>
+                    Ball kiritish, tahrirlash va o‘chirish
+                  </small>
+                </span>
+
+                <ArrowRight size={24} />
+              </Link>
+            </div>
+          </section>
           <section className="admin-section">
             <div className="admin-section-heading">
               <div>

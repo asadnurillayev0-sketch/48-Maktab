@@ -37,3 +37,60 @@ img {
   background: #155eef;
   color: white;
 }
+
+
+.zakovat-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.zakovat-edit-btn,
+.zakovat-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.zakovat-edit-btn {
+  color: #2563eb;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+}
+
+.zakovat-edit-btn:hover:not(:disabled) {
+  background: #dbeafe;
+  transform: translateY(-2px);
+}
+
+.zakovat-delete-btn {
+  color: #dc2626;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
+
+.zakovat-delete-btn:hover:not(:disabled) {
+  color: white;
+  background: #dc2626;
+  border-color: #dc2626;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.2);
+}
+
+.zakovat-delete-btn:active {
+  transform: scale(0.96);
+}
+
+.zakovat-edit-btn:disabled,
+.zakovat-delete-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

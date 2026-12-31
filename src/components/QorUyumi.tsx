@@ -18,7 +18,7 @@ export default function QorUyumi() {
     let zarralar: Zarra[] = []
     let koptok = 0 // qo'ldagi koptok radiusi
     let bosilgan = false
-    let mx = -100, my = -100, vx = 0, vy = 0
+    let mx = -100, my = -100, vx = 0
     let kadr = 0, raf = 0
 
     const olcham = () => {
@@ -62,7 +62,6 @@ export default function QorUyumi() {
 
     const harakat = (e: PointerEvent) => {
       vx = e.clientX - mx
-      vy = e.clientY - my
       mx = e.clientX
       my = e.clientY
       const olindi = kurash(mx, my)
