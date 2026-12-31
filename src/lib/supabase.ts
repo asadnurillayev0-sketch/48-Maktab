@@ -1,13 +1,6 @@
 import { createClient } from '@supabase/supabase-js'
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
-const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY
+const supabaseUrl = 'https://syfhlqmabxtgcmonotcf.supabase.co'
+const supabaseKey = 'sb_publishable_e93eqDEOTFkTwWN1AElwEg_zPJ3YFfY'
 
-if (!supabaseUrl || !supabaseKey) {
-  throw new Error('Supabase URL yoki ANON KEY topilmadi. .env faylini tekshiring.')
-}
-
-export const supabase = createClient(
-  supabaseUrl,
-  supabaseKey
-)
+export const supabase = createClient(supabaseUrl, supabaseKey)
